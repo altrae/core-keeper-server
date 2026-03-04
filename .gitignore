@@ -1,0 +1,5 @@
+.env
+.history
+*.log
+ck_config
+ck_server
