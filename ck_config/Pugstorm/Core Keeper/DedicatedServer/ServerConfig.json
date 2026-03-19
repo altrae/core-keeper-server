@@ -1,0 +1,13 @@
+{
+    "gameId": "J231kS6bi3J3esQ",
+    "password": "",
+    "world": 0,
+    "worldName": "Core Keeper",
+    "worldSeed": "",
+    "hashedWorldSeed": 0,
+    "maxNumberPlayers": 100,
+    "maxNumberPacketsSentPerFrame": 1,
+    "networkSendRate": 20,
+    "worldMode": 0,
+    "seasonOverride": -1
+}

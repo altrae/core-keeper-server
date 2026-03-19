@@ -1,0 +1,11 @@
+{
+    "adminList": [
+        {
+            "index": 1,
+            "privileges": 2,
+            "name": "Aero",
+            "steamId": 76561197973608711,
+            "crossPlatformId": 0
+        }
+    ]
+}

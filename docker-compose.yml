@@ -4,12 +4,15 @@ services:
       context: .
       dockerfile: Dockerfile
     container_name: ${CK_CONTAINER_NAME:-core-keeper}
-    restart: unless-stopped
+    environment:
+      - CK_BRANCH=${CK_BRANCH:-}
+      - FORCE_STEAMCMD_UPDATE=${FORCE_STEAMCMD_UPDATE:-0}
+      - SKIP_STEAMCMD_UPDATE=${SKIP_STEAMCMD_UPDATE:-0}
+      - STEAMCMD_MAX_ATTEMPTS=${STEAMCMD_MAX_ATTEMPTS:-5}
+      - STEAMCMD_TIMEOUT_SECONDS=${STEAMCMD_TIMEOUT_SECONDS:-900}
     ports:
       - "${CK_GAME_PORT:-27015}:27015/udp"
-    environment:
-      - FORCE_STEAMCMD_UPDATE=${FORCE_STEAMCMD_UPDATE:-0}
-      - STEAMCMD_TIMEOUT_SECONDS=${STEAMCMD_TIMEOUT_SECONDS:-900}
+    restart: unless-stopped
     volumes:
-      - ${CK_SERVER_PATH:-./ck_server}:/home/steam/core-keeper-server
       - ${CK_CONFIG_PATH:-./ck_config}:/home/steam/.config/unity3d
+      - ${CK_SERVER_PATH:-./ck_server}:/home/steam/core-keeper-server

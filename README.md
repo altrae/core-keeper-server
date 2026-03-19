@@ -40,18 +40,20 @@
 
 ## Files
 
-- `Dockerfile` – SteamCMD base image and dependencies
-- `entrypoint.sh` – updates server and starts Core Keeper headless
-- `docker-compose.yml` – service definition with port/bind-mount mappings
 - `.env.example` – configurable values with defaults
+- `Dockerfile` – SteamCMD base image and dependencies
+- `docker-compose.yml` – service definition with port/bind-mount mappings
+- `entrypoint.sh` – updates server and starts Core Keeper headless
 
 ## Environment Variables
 
+- `CK_CONFIG_PATH` (default: `./ck_config`)
 - `CK_CONTAINER_NAME` (default: `core-keeper`)
 - `CK_GAME_PORT` (default: `27015`)
 - `CK_SERVER_PATH` (default: `./ck_server`)
-- `CK_CONFIG_PATH` (default: `./ck_config`)
-- `FORCE_STEAMCMD_UPDATE` (default: `0`, set `1` to force SteamCMD update on next start)
+- `FORCE_STEAMCMD_UPDATE` (default: `0`, set `1` to run SteamCMD update with `validate`)
+- `SKIP_STEAMCMD_UPDATE` (default: `0`, set `1` to skip SteamCMD update on container start)
+- `STEAMCMD_MAX_ATTEMPTS` (default: `5`, retries SteamCMD update on transient failures)
 - `STEAMCMD_TIMEOUT_SECONDS` (default: `900`)
 
 ## Use Existing Local World
@@ -82,7 +84,7 @@
 1. Get the session/join code:
 
    ```powershell
-   docker compose logs --tail 120 core-keeper | Select-String -Pattern 'Started session with info|Listening on SteamID|GameInfo path|GameID'
+   docker compose logs --tail 500 core-keeper | Select-String -Pattern 'Started session with info|Listening on SteamID|GameInfo path|GameID|Game version|buildid'
    ```
 
 2. In Core Keeper client, use **Join Game** and enter the session code shown after:
@@ -91,5 +93,8 @@
 
 ## Notes
 
+- Container startup runs `app_update` by default to keep server version aligned with clients.
 - Ensure UDP port `27015` is allowed through firewall/router if hosting publicly.
 - First startup may take longer while SteamCMD downloads/validates server files.
+- On fresh installs, SteamCMD update is retried automatically to recover from transient `Missing configuration` errors.
+- Startup logs include `buildid` (from Steam app manifest) and server binary SHA-256 for quick mismatch troubleshooting.
